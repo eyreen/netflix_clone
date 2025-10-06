@@ -1,0 +1,26 @@
+lib/screens/home_screen.dart:87:44: Error: The argument type 'Movie?' can't be assigned to the parameter type 'Movie' because 'Movie?' is nullable and 'Movie' isn't.
+ - 'Movie' is from 'package:netflix_clone/models/movie.dart' ('lib/models/movie.dart').
+              child: FeaturedBanner(movie: featuredMovie),
+                                           ^
+lib/screens/home_screen.dart:17:16: Context: 'featuredMovie' refers to a public property so it couldn't be promoted.
+See http://dart.dev/go/non-promo-public-field
+  final Movie? featuredMovie = MovieService.getFeaturedMovie();
+               ^
+Target kernel_snapshot failed: Exception
+
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':app:compileFlutterBuildDebug'.
+> Process 'command 'C:\Users\User\Downloads\test1\flutter\bin\flutter.bat'' finished with non-zero exit value 1
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights.
+
+* Get more help at https://help.gradle.org
+
+BUILD FAILED in 12s
+Running Gradle task 'assembleDebug'...                  
