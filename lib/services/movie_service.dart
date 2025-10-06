@@ -1,21 +1,31 @@
+// WHAT IT DOES: Import our data models
 import '../models/movie.dart';
 import '../models/category.dart';
 
+// WHAT IT DOES: This service provides all the movie/show data to the app
+// TERM: Service - A class that provides data or functionality to other parts of the app
+// In a real Netflix app, this would fetch data from Netflix's servers
+// Here we use mock/fake data for testing
 class MovieService {
-  // Mock movie data with placeholder images
+  // TERM: static - Belongs to the class itself, accessible without creating an instance
+  // TERM: final - Can't reassign the list (but can modify contents)
+  // TERM: _ (underscore) - Makes this variable private (only usable in this file)
+  // WHAT IT DOES: Stores all movies in the app (like a mini database)
   static final List<Movie> _allMovies = [
-    // Trending Movies
+    // WHAT IT DOES: These are movies marked as "trending" (currently popular)
     Movie(
       id: '1',
       title: 'Stranger Things',
       description: 'When a young boy disappears, his mother, a police chief and his friends must confront terrifying supernatural forces in order to get him back.',
-      thumbnailUrl: 'https://picsum.photos/seed/movie1/300/450',
-      backdropUrl: 'https://picsum.photos/seed/movie1backdrop/800/450',
+      // TERM: picsum.photos - Free service that generates random placeholder images
+      // seed/movie1 ensures the same image every time for this movie
+      thumbnailUrl: 'https://picsum.photos/seed/movie1/300/450',     // Small poster (300x450 pixels)
+      backdropUrl: 'https://picsum.photos/seed/movie1backdrop/800/450',  // Large banner (800x450 pixels)
       rating: 8.7,
       year: 2023,
-      duration: '51m',
+      duration: '51m',           // 51 minutes per episode
       genres: ['Sci-Fi', 'Horror', 'Drama'],
-      isTrending: true,
+      isTrending: true,          // Shows up in "Trending Now" section
     ),
     Movie(
       id: '2',
@@ -300,38 +310,55 @@ class MovieService {
     ),
   ];
 
+  // WHAT IT DOES: Creates and returns all movie categories (rows) for the home screen
+  // TERM: static method - Can call this without creating a MovieService instance
+  // TERM: List<Category> - Returns a list of Category objects
   static List<Category> getCategories() {
     return [
+      // WHAT IT DOES: Create "Trending Now" category with only trending movies
       Category(
         id: 'trending',
         name: 'Trending Now',
+        // TERM: .where() - Filters the list based on a condition
+        // TERM: (m) => - Lambda/arrow function (m represents each movie)
+        // WHAT IT DOES: Get only movies where isTrending is true
         movies: _allMovies.where((m) => m.isTrending).toList(),
       ),
+      // WHAT IT DOES: Create "Netflix Originals" category
       Category(
         id: 'originals',
         name: 'Netflix Originals',
+        // Get only movies where isOriginal is true
         movies: _allMovies.where((m) => m.isOriginal).toList(),
       ),
+      // WHAT IT DOES: Create "Action & Adventure" category
       Category(
         id: 'action',
         name: 'Action & Adventure',
+        // TERM: .contains() - Checks if the list contains a value
+        // Get movies where genres list contains 'Action'
         movies: _allMovies.where((m) => m.genres.contains('Action')).toList(),
       ),
+      // Get all Drama movies
       Category(
         id: 'drama',
         name: 'Drama',
         movies: _allMovies.where((m) => m.genres.contains('Drama')).toList(),
       ),
+      // Get all Comedy movies
       Category(
         id: 'comedy',
         name: 'Comedy',
         movies: _allMovies.where((m) => m.genres.contains('Comedy')).toList(),
       ),
+      // WHAT IT DOES: Get movies that are EITHER Sci-Fi OR Fantasy
       Category(
         id: 'scifi',
         name: 'Sci-Fi & Fantasy',
+        // TERM: || - OR operator (true if either condition is true)
         movies: _allMovies.where((m) => m.genres.contains('Sci-Fi') || m.genres.contains('Fantasy')).toList(),
       ),
+      // Get all Thriller movies
       Category(
         id: 'thriller',
         name: 'Thriller',
@@ -340,10 +367,16 @@ class MovieService {
     ];
   }
 
+  // WHAT IT DOES: Returns the movie to display in the large banner at the top
+  // TERM: Movie? - Returns a Movie, or null if no movies exist (? means nullable)
   static Movie? getFeaturedMovie() {
+    // TERM: ternary operator (condition ? ifTrue : ifFalse)
+    // TERM: .isNotEmpty - Returns true if list has at least one item
+    // WHAT IT DOES: Return first movie if list is not empty, otherwise return null
     return _allMovies.isNotEmpty ? _allMovies[0] : null;
   }
 
+  // WHAT IT DOES: Returns all movies in the database
   static List<Movie> getAllMovies() {
     return _allMovies;
   }
